@@ -8,3 +8,5 @@ ipykernel
 gunicorn
 fastapi
 uvicorn
+joblib
+flask-cors

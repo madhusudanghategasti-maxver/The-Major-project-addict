@@ -264,45 +264,54 @@ function startPredict() {
 
 
 // ===== Result page =====
-
 // Text points shown under "Key Insights"
-function buildInsights(input) {
-  var insights = [];
+function buildInsights(risk) {
+  if (risk == "Low") {
+    return [
+      "Your smartphone usage appears to be well balanced."
+    ];
+  }
 
-  if (input.screen > 6) {
-    insights.push("Your daily screen time is higher than average.");
+  if (risk == "High") {
+    return [
+      "Your usage is likely above the average of about 5 hours a day.",
+      "High phone use was linked to stress, sleep problems and depressive symptoms (BioMed Central public Health)",
+      "Notifications and app opens keep pulling your attention."
+    ];
   }
-  if (input.social > 3) {
-    insights.push("Consider reducing social media and gaming hours.");
-  }
-  if (input.sleep < 7) {
-    insights.push("Your sleep is below the recommended 7-8 hours.");
-  }
-  if (input.notifications > 100) {
-    insights.push("A high number of notifications keeps pulling your attention.");
-  }
-  insights.push("Maintain a healthy balance with offline activities.");
 
-  return insights.slice(0, 4);
+  return [
+    "Your screen time is higher than recommended for balanced daily usage (5 hours a day).",
+    "Even a silent phone within reach can reduce your focus",
+    "Avoid screens right before bed ."
+  ];
 }
 
 // Text points shown under "Recommended Actions"
-function buildActions(input) {
-  var actions = [];
-
-  if (input.screen > 6) {
-    actions.push("Limit screen time to < 6 hours/day");
-  }
-  actions.push("Take regular breaks");
-  if (input.sleep < 7) {
-    actions.push("Improve sleep schedule");
-  }
-  if (input.notifications > 100) {
-    actions.push("Mute non-essential notifications");
+function buildActions(risk) {
+  if (risk == "Low") {
+    return [
+      "Keep up your current habits",
+      "Stay active with offline hobbies"
+    ];
   }
 
-  return actions.slice(0, 4);
+  if (risk == "High") {
+    return [
+      "Be active for at least 150 minutes a week. It reduces depression and anxiety symptoms (WHO).",
+      "Keep your phone away from your bed at night",
+      "Talk to someone you trust if it feels hard to control",
+      "Cut social media use. About 30 minutes a day helped in one study"
+    ];
+  }
+
+  return [
+    "Turn off non-essential notifications",
+    "Break up long sitting periods and aim for 150–300 minutes of moderate physical activity weekly (WHO).",
+    "Stop using screens before bed and sleep 7 or more hours (Sleep Research Society)."
+  ];
 }
+
 
 // Put a list of text points into a <ul>
 function fillList(id, items) {
@@ -360,10 +369,10 @@ function startResult() {
     document.getElementById("labelText").innerHTML = "(Not Addicted)";
   }
 
-  document.getElementById("confidence").innerHTML = "Model confidence: " + percent + "%";
+  
 
-  fillList("insights", buildInsights(input));
-  fillList("actions", buildActions(input));
+  fillList("insights", buildInsights(risk));
+  fillList("actions", buildActions(risk));
 }
 
 

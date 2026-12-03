@@ -635,8 +635,17 @@ button {
 }
 
 /* Green tick before each list item */
+.check-list li {
+  margin-bottom: 10px;
+  padding-left: 26px;
+  position: relative;
+}
+
 .check-list li::before {
   content: "✔";
+  position: absolute;
+  left: 0;
+  top: 3px;
   color: white;
   background: #22c55e;
   border-radius: 50%;
@@ -644,11 +653,8 @@ button {
   height: 18px;
   line-height: 18px;
   text-align: center;
-  display: inline-block;
   font-size: 0.65rem;
-  margin-right: 8px;
 }
-
 /* ===== Wellness tips page ===== */
 .tips-layout {
   display: grid;
